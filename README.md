@@ -35,6 +35,7 @@ Credenciales demo: `admin` / `admin123`
 
 ## Estructura del proyecto
 
+```
 src/
 ├── modules/
 │   ├── auth/
@@ -48,9 +49,10 @@ src/
 │       ├── pages/
 │       └── contents.service.ts
 └── shared/
-├── services/
-│   └── api.ts
-└── user-context.tsx
+    ├── services/
+    │   └── api.ts
+    └── user-context.tsx
+```
 
 ---
 
@@ -69,7 +71,7 @@ Para el manejo del 401, usé un interceptor de response que limpia la sesión y 
 ### Lista de contenidos
 
 **¿Dónde vive el estado de los filtros?**
-En la page "ContentsPage" ubicada en src/components/contents/pages, porque tanto los filtros como la tabla, que son los dos componentes que consideré (contents/components), los necesitan. Si vivieran en alguno de esos componentes y no en la page, el otro no podría acceder a ellos.
+En la page "ContentsPage" ubicada en src/modules/contents/pages, porque tanto los filtros como la tabla, que son los dos componentes que consideré (contents/components), los necesitan. Si vivieran en alguno de esos componentes y no en la page, el otro no podría acceder a ellos.
 
 **¿Cómo se maneja el estado de carga y errores?**
 Con dos variables de estado en "ContentsPage": "loading" y "error". Mientras se espera la respuesta de la API se muestra un mensaje de carga, si hay un error se muestra un mensaje descriptivo, y si no hay contenidos se muestra un estado vacío.

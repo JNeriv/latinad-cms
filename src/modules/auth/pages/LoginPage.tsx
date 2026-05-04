@@ -6,8 +6,8 @@ export default function LoginPage() {
   const { setUser } = useUser();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [loading, setLoading]   = useState(false);
-  const [error, setError]       = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,9 +38,11 @@ export default function LoginPage() {
 
       <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
         <form onSubmit={handleSubmit} className="space-y-6">
-
           <div>
-            <label htmlFor="username" className="block text-sm font-medium text-gray-100">
+            <label
+              htmlFor="username"
+              className="block text-sm font-medium text-gray-100"
+            >
               Usuario
             </label>
             <div className="mt-2">
@@ -48,7 +50,7 @@ export default function LoginPage() {
                 id="username"
                 type="text"
                 value={username}
-                onChange={e => setUsername(e.target.value)}
+                onChange={(e) => setUsername(e.target.value)}
                 className="block w-full rounded-md bg-white/5 px-3 py-2 text-white outline outline-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:outline-indigo-500"
                 placeholder="admin"
               />
@@ -56,7 +58,10 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-100">
+            <label
+              htmlFor="password"
+              className="block text-sm font-medium text-gray-100"
+            >
               Contraseña
             </label>
             <div className="mt-2">
@@ -64,16 +69,14 @@ export default function LoginPage() {
                 id="password"
                 type="password"
                 value={password}
-                onChange={e => setPassword(e.target.value)}
+                onChange={(e) => setPassword(e.target.value)}
                 className="block w-full rounded-md bg-white/5 px-3 py-2 text-white outline outline-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:outline-indigo-500"
                 placeholder="••••••••"
               />
             </div>
           </div>
 
-          {error && (
-            <p className="text-sm text-red-400">{error}</p>
-          )}
+          {error && <p className="text-sm text-red-400">{error}</p>}
 
           <button
             type="submit"
@@ -82,11 +85,11 @@ export default function LoginPage() {
           >
             {loading ? "Cargando..." : "Ingresar"}
           </button>
-
         </form>
 
         <p className="mt-6 text-center text-sm text-gray-500">
-          Demo: <span className="text-indigo-400">admin</span> / <span className="text-indigo-400">admin123</span>
+          Demo: <span className="text-indigo-400">admin</span> /{" "}
+          <span className="text-indigo-400">admin123</span>
         </p>
       </div>
     </div>

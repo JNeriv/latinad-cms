@@ -1,33 +1,39 @@
 import type { Content, Category, Folder } from "../model/contents.model";
 
 interface Props {
-  contents: Content[]
-  categories: Category[]
-  folders: Folder[]
-  selectedIds: number[]
-  onToggleSelect: (id: number) => void
-  onDelete: (id: number) => void
+  contents: Content[];
+  categories: Category[];
+  folders: Folder[];
+  selectedIds: number[];
+  onToggleSelect: (id: number) => void;
+  onDelete: (id: number) => void;
 }
 
-export default function ContentsTable({ contents, categories, folders, selectedIds, onToggleSelect, onDelete }: Props) {
+export default function ContentsTable({
+  contents,
+  categories,
+  folders,
+  selectedIds,
+  onToggleSelect,
+  onDelete,
+}: Props) {
   const getCategoryName = (id: number) => {
-    return categories.find(c => c.id === id)?.name || "—"
-  }
+    return categories.find((c) => c.id === id)?.name || "—";
+  };
 
   const getFolderName = (id: number) => {
-    return folders.find(f => f.id === id)?.name || "—"
-  }
+    return folders.find((f) => f.id === id)?.name || "—";
+  };
 
   const getTypeIcon = (type: string) => {
     if (type === "image") return "🖼️";
     if (type === "video") return "▶️";
     return "📄";
-  }
+  };
 
   return (
     <div className="relative overflow-x-auto rounded-lg border border-gray-700">
       <table className="w-full text-sm text-left text-gray-300">
-
         <thead className="text-sm text-gray-400 bg-gray-800 border-b border-gray-700">
           <tr>
             <th className="px-4 py-3"></th>
@@ -41,7 +47,7 @@ export default function ContentsTable({ contents, categories, folders, selectedI
         </thead>
 
         <tbody>
-          {contents.map(item => (
+          {contents.map((item) => (
             <tr
               key={item.id}
               className="bg-gray-900 border-b border-gray-700 hover:bg-gray-800 transition-colors"
@@ -73,8 +79,7 @@ export default function ContentsTable({ contents, categories, folders, selectedI
             </tr>
           ))}
         </tbody>
-
       </table>
     </div>
-  )
+  );
 }
