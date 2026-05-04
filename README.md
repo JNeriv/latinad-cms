@@ -1,4 +1,4 @@
-# LatinAd CMS — Frontend
+# LatinAd CMS - Frontend
 
 ## Cómo correr el proyecto
 
@@ -29,14 +29,28 @@ Credenciales demo: `admin` / `admin123`
 - **React 18** + **Vite**
 - **TypeScript**
 - **Axios**
+- **Tailwind**
 
 ---
 
 ## Estructura del proyecto
 
-- src/
-- - modules/
-- - - auth
+src/
+├── modules/
+│   ├── auth/
+│   │   ├── components/
+│   │   ├── model/
+│   │   ├── pages/
+│   │   └── auth.service.ts
+│   └── contents/
+│       ├── components/
+│       ├── model/
+│       ├── pages/
+│       └── contents.service.ts
+└── shared/
+├── services/
+│   └── api.ts
+└── user-context.tsx
 
 ---
 
@@ -55,18 +69,18 @@ Para el manejo del 401, usé un interceptor de response que limpia la sesión y 
 ### Lista de contenidos
 
 **¿Dónde vive el estado de los filtros?**
-En la page "ContentsPage" del componente "contents", porque tanto los filtros como la tabla, que son los dos componentes que consideré, los necesitan. Si vivieran en alguno de esos componentes, el otro no podría acceder a ellos.
+En la page "ContentsPage" ubicada en src/components/contents/pages, porque tanto los filtros como la tabla, que son los dos componentes que consideré (contents/components), los necesitan. Si vivieran en alguno de esos componentes y no en la page, el otro no podría acceder a ellos.
 
 **¿Cómo se maneja el estado de carga y errores?**
 Con dos variables de estado en "ContentsPage": "loading" y "error". Mientras se espera la respuesta de la API se muestra un mensaje de carga, si hay un error se muestra un mensaje descriptivo, y si no hay contenidos se muestra un estado vacío.
 
 **¿Cómo se estructuran los componentes?**
-Siguiendo una arquitectura modular por funcionalidad. Cada módulo tiene sus propias carpetas de components, model, pages y su service. Es de la manera que aprendí y trabajé en proyectos académicos, siendo muy util para el trabajo en equipo (cada desarrollador puede trabajar en un módulo sin interferir con otros) y hace que el código sea más fácil de mantener y escalar.
+Siguiendo una arquitectura modular por funcionalidad. Cada módulo tiene sus propias carpetas de components, model, pages y su service. Es la arquitectura que apliqué en proyectos anteriores y considero que escala bien para este tipo de aplicaciones, siendo muy util para el trabajo en equipo (cada desarrollador puede trabajar en un módulo sin interferir con otros) y hace que el código sea más fácil de mantener y escalar.
 
 ### Formulario de creación
 
 **¿Validación en tiempo real o al enviar?**
-Al enviar. Es más simple y suficiente. La validación en tiempo real es igualmente válida y da feedback más inmediato al usuario, pero requiere más lógica en el componente para validar campo por campo.
+Al enviar. Es más simple y lo consideré suficiente. La validación en tiempo real es igualmente válida y da feedback más inmediato al usuario, pero requiere más lógica en el componente para validar campo por campo.
 
 **¿Cómo se maneja el feedback de éxito y error?**
 En caso de error de validación, se muestra un mensaje en rojo debajo de cada campo inválido y no se permite enviar el formulario. Si falla la llamada a la API, se muestra un alert con el mensaje de error. En caso de éxito, el modal se cierra y el nuevo contenido aparece directamente en la tabla sin recargar la página.
@@ -83,10 +97,15 @@ En caso de error de validación, se muestra un mensaje en rojo debajo de cada ca
 
 ## ¿Qué haría distinto con más tiempo?
 
-- Mejorar el manejo de errores reemplazando los `alert()` por notificaciones visuales dentro de la app
+- Mejorar el manejo de errores reemplazando los alert por notificaciones visuales dentro de la app
+- Agregaría algún botón en la columna de Acciones para poder ver el detalle del contenido. Como está ahora, por ejemplo, no es posible ver el URL de cada archivo.
+- Agregaría, en la columna 'Fecha de creación' de los contenidos, pequeñas flechas para poder ordenar todo el contenido de esa columna de manera creciente/decreciente.
+- En el formulario de creación, validaría en tiempo real.
 
 ---
 
 ## ¿Qué parte fue más desafiante?
 
-Decidir qué estado vive en cada lugar y cómo comunicar cambios entre componentes sin acoplarlos innecesariamente.
+Una parte desafiante fue decidir dónde vivía el estado de los filtros y los ids seleccionados. Tuve que pensar qué componentes necesitaban acceder a esos datos y concluí que debían vivir en ContentsPage para que tanto la tabla como los filtros pudieran acceder a ellos sin acoplarse entre sí.
+
+Además, la estética de las aplicaciones siempre son un aspecto que quise mejorar y me resulta desafiante, y aproveché este desafío para probar por primera vez con Tailwind.

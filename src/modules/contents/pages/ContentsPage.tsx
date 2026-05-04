@@ -83,29 +83,38 @@ export default function ContentsPage() {
   };
 
   return (
-    <div>
-      <div>
-        <h1>Contenidos</h1>
-        <button onClick={() => setShowModal(true)}>+ Agregar contenido</button>
+    <div className="min-h-screen bg-gray-950 p-6">
+      {/* Header */}
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="text-2xl font-bold text-white">Contenidos</h1>
         {selectedIds.length > 0 && (
-          <button onClick={handleArchive}>
+          <button
+            onClick={handleArchive}
+            className="px-4 py-2 text-sm font-semibold bg-yellow-600 hover:bg-yellow-500 text-white rounded-md transition-colors"
+          >
             Archivar seleccionados ({selectedIds.length})
           </button>
         )}
       </div>
 
-      <ContentsFilters
-        filters={filters}
-        categories={categories}
-        folders={folders}
-        onChange={setFilters}
-      />
+      {/* Filtros */}
+      <div className="mb-4">
+        <ContentsFilters
+          filters={filters}
+          categories={categories}
+          folders={folders}
+          onChange={setFilters}
+        />
+      </div>
 
-      {loading && <p>Cargando...</p>}
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      {/* Estados */}
+      {loading && <p className="text-gray-400 text-sm">Cargando...</p>}
+      {error && <p className="text-red-400 text-sm">{error}</p>}
       {!loading && !error && contents.length === 0 && (
-        <p>No hay contenidos para mostrar.</p>
+        <p className="text-gray-400 text-sm">No hay contenidos para mostrar.</p>
       )}
+
+      {/* Tabla */}
       {!loading && !error && contents.length > 0 && (
         <ContentsTable
           contents={contents}
@@ -117,6 +126,17 @@ export default function ContentsPage() {
         />
       )}
 
+      {/* Botón agregar*/}
+      <div className="mt-4 flex justify-end">
+        <button
+          onClick={() => setShowModal(true)}
+          className="px-4 py-2 text-sm font-semibold bg-indigo-500 hover:bg-indigo-400 text-white rounded-md transition-colors"
+        >
+          + Agregar contenido
+        </button>
+      </div>
+
+      {/* Modal */}
       {showModal && (
         <CreateContentModal
           categories={categories}
