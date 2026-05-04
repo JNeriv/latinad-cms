@@ -89,6 +89,22 @@ En caso de error de validación, se muestra un mensaje en rojo debajo de cada ca
 
 ---
 
+## Decisiones de UX
+
+**Modal antes que página aparte**
+Elegí el modal porque una ventana emergente comunica mejor al usuario que está realizando una acción puntual sin abandonar el contexto principal. Mantiene la tabla visible detrás, recordando que el contenido creado será añadido ahí.
+
+**Botón de archivar solo aparece cuando hay ítems seleccionados**
+Para que el usuario entienda que es una acción con consecuencia directa sobre elementos específicos. Mostrarlo siempre, sin selección, podría generar cierta confusión en el usuario.
+
+**Botón de agregar está debajo de la tabla**
+Para que la relación entre la acción y su resultado sea clara: lo que se agregue aparecerá en la tabla que está justo arriba.
+
+**Tailwind CSS**
+Es una de las herramientas de estilos más utilizadas en proyectos React y me pareció una buena oportunidad para aprenderlo y dar los primeros pasos con ella. 
+
+---
+
 ## Bonus implementado
 
 **Archivado masivo:** cada fila de la tabla tiene un checkbox. Al seleccionar varios ítems aparece un botón que archiva todos de una vez usando 'PATCH /api/contents/archive'. La selección se limpia automáticamente después de archivar.
